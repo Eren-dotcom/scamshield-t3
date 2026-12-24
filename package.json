@@ -1,0 +1,1 @@
+{"dependencies":{"@terminal3/t3n-sdk":"^0.1.0"},"description":"Private UPI/SMS scam checker with Terminal 3 agent identity integration path","license":"MIT","name":"scamshield","private":true,"scripts":{"start":"npx --yes serve . -l 8080","t3":"node src/t3-agent.mjs","test":"node tests/test_scamshield.mjs"},"type":"commonjs","version":"1.0.0"}

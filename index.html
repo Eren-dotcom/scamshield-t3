@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScamShield — Private UPI/SMS Scam Checker</title>
+<meta name="description" content="Paste a suspicious SMS, WhatsApp or UPI message. Get a 0-100 risk score, red flags and a safe next step. Runs in your browser — the raw message never leaves your device.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <img src="logo.svg" alt="ScamShield logo" width="56" height="56">
+  <div>
+    <h1>ScamShield</h1>
+    <p data-en="Private UPI / SMS scam checker — paste it before you tap it."
+       data-hi="Private UPI / SMS scam checker — tap karne se pehle yahan check karein.">Private UPI / SMS scam checker — paste it before you tap it.</p>
+  </div>
+  <button id="lang" type="button">हिंदी में देखें</button>
+</header>
+
+<main>
+  <section class="card">
+    <label for="msg" data-en="Paste the suspicious message (SMS / WhatsApp / UPI request)"
+           data-hi="Sandeh wala message paste karein (SMS / WhatsApp / UPI request)">Paste the suspicious message (SMS / WhatsApp / UPI request)</label>
+    <p class="warn">⚠️ <span data-en="First strip names, account numbers and any OTP from the text. Never open links from the message. The check runs entirely in your browser — nothing is uploaded."
+      data-hi="Pehle naam, account number aur OTP hata dein. Message ke link kabhi na kholein. Check poora browser me hota hai — kuch upload nahi hota.">First strip names, account numbers and any OTP from the text. Never open links from the message. The check runs entirely in your browser — nothing is uploaded.</span></p>
+    <textarea id="msg" rows="5" placeholder="e.g. Dear customer, your account will be blocked… share OTP…"></textarea>
+    <div class="row">
+      <button id="check" type="button" class="primary" data-en="Check risk" data-hi="Risk check karein">Check risk</button>
+      <span class="examples">
+        <span data-en="Try:" data-hi="Try karein:">Try:</span>
+        <button type="button" data-ex="upi">UPI scam</button>
+        <button type="button" data-ex="otp">OTP fraud</button>
+        <button type="button" data-ex="legit">Legit bank SMS</button>
+      </span>
+    </div>
+    <p id="emptyWarn" class="warn" hidden>Paste a message first — or tap an example above.</p>
+  </section>
+
+  <section class="card" id="result" hidden>
+    <div class="scoreRow">
+      <div class="score"><span id="score">0</span><small>/100</small></div>
+      <div class="barWrap"><div id="band"></div><div class="bar"><div id="bar"></div></div></div>
+    </div>
+    <h2 data-en="Red flags found" data-hi="Mile hue red flags">Red flags found</h2>
+    <ul id="flags"></ul>
+    <div id="safeWrap" hidden>
+      <h2 data-en="Reassuring signals" data-hi="Bharose wale sanket">Reassuring signals</h2>
+      <ul id="safe"></ul>
+    </div>
+    <h2 data-en="Safe next step" data-hi="Surakshit agla kadam">Safe next step</h2>
+    <p id="next" class="next"></p>
+    <button id="share" type="button">📋 Copy shareable verdict card</button>
+    <textarea id="cardOut" rows="7" hidden readonly></textarea>
+    <p class="fine">This verdict lists <strong>risk signals, not a definitive ruling</strong>. A low score is not a guarantee of safety; a high score is not proof of fraud. When in doubt, verify inside your official bank/UPI app or call the number on your card. Report fraud: <strong>1930</strong> / cybercrime.gov.in.</p>
+  </section>
+
+  <section class="card">
+    <h2>Traction &amp; privacy</h2>
+    <p>Checks run on this device: <strong id="counter">0</strong> <span class="fine">(local-only counter, stored in your browser; not global traction)</span></p>
+    <p class="fine">Demo architecture: deterministic rule engine in-browser, zero uploads. Production path: Terminal 3 (T3) agent identity (DID) + sealed, consent-based verdict sharing so families/banks can verify a verdict card came from ScamShield — without exposing the raw message. See README for honest integration status.</p>
+  </section>
+</main>
+<footer>ScamShield · MIT · Built for Terminal 3 Build+Scale Grant · Never share OTP or UPI PIN — receiving money never needs a PIN.</footer>
+<script src="app.js"></script>
+</body>
+</html>
